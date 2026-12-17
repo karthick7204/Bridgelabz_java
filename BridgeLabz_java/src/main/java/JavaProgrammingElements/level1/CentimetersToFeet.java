@@ -1,4 +1,4 @@
-package java.JavaProgrammingElements.level1;
+package main.java.JavaProgrammingElements.level1;
 
 import java.util.Scanner;
 

@@ -1,4 +1,4 @@
-package java.JavaProgrammingElements.level1;
+package main.java.JavaProgrammingElements.level1;
 
 public class AverageMark {
     public static void main(String[] args){
