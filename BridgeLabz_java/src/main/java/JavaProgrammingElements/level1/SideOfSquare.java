@@ -1,5 +1,14 @@
 package main.java.JavaProgrammingElements.level1;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 17, 2026
+ * Program: SideOfSquare
+ *
+ * Explanation:
+ * This program reads the perimeter of a square from the user using Scanner,
+ * calculates the side length by dividing the perimeter by 4.0, prints the
+ * side length and original perimeter, and closes the Scanner stream.
+ */
 import java.util.Scanner;
 
 public class SideOfSquare {

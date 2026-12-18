@@ -1,5 +1,15 @@
 package main.java.JavaProgrammingElements.level1;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 18, 2026
+ * Program: BasicCalculator
+ *
+ * Explanation:
+ * This program uses Scanner to read two double values from the user,
+ * performs addition (+), subtraction (-), multiplication (*), and division (/)
+ * on them, prints all four results in a single formatted line, and closes the
+ * Scanner stream.
+ */
 import java.util.Scanner;
 
 public class BasicCalculator {

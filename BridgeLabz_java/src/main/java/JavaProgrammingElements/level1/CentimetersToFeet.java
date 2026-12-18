@@ -1,5 +1,15 @@
 package main.java.JavaProgrammingElements.level1;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 17, 2026
+ * Program: CentimetersToFeet
+ *
+ * Explanation:
+ * This program reads a height in centimeters from the user using Scanner,
+ * converts it to total inches by dividing by 2.54, extracts whole feet by
+ * casting (totalInches / 12) to int, computes the remaining inches using
+ * modulo 12, displays the converted height, and closes the Scanner stream.
+ */
 import java.util.Scanner;
 
 public class CentimetersToFeet {

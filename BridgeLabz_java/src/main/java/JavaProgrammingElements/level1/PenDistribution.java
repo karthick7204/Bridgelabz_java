@@ -1,5 +1,15 @@
 package main.java.JavaProgrammingElements.level1;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 17, 2026
+ * Program: PenDistribution
+ *
+ * Explanation:
+ * This program initializes 14 pens and 3 students, calculates how many pens
+ * each student receives using integer division (totalPens / students), finds
+ * the undistributed remainder using modulo (totalPens % students), and prints
+ * both results to the console.
+ */
 public class PenDistribution {
     public static void main(String[] args) {
         // Define total pens and number of students

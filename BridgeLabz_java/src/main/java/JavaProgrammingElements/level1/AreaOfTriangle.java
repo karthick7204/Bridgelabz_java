@@ -1,4 +1,16 @@
 package main.java.JavaProgrammingElements.level1;
+/*
+ * Author: Karthick Raja
+ * Date: December 17, 2026
+ * Program: AreaOfTriangle
+ *
+ * Explanation:
+ * This program reads the base and height of a triangle (in inches) from the
+ * user using Scanner, calculates the area in square inches using
+ * 0.5 * base * height, and converts that area into square centimeters by
+ * multiplying by (2.54 * 2.54). Finally, it prints both values and closes
+ * the Scanner stream.
+ */
 
 import java.util.Scanner;
 

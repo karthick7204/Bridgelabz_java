@@ -1,5 +1,15 @@
 package main.java.JavaProgrammingElements.level1;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 17, 2026
+ * Program: KilometersToMile
+ *
+ * Explanation:
+ * This program reads a distance in kilometers from the user using Scanner,
+ * converts it to miles by dividing by 1.6 (assuming 1 mile = 1.6 km), prints
+ * the converted distance along with the original input, and closes the
+ * Scanner stream.
+ */
 import java.util.Scanner;
 
 public class KilometersToMile {
