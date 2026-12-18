@@ -1,5 +1,14 @@
 package main.java.JavaProgrammingElements.level2;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 18, 2026
+ * Program: DoubleOpt
+ *
+ * Explanation:
+ * This program reads three double operands using Scanner, evaluates four
+ * arithmetic expressions under Java operator precedence rules with decimal
+ * precision, prints the results, and closes the Scanner stream.
+ */
 import java.util.Scanner;
 
 public class DoubleOpt {

@@ -1,5 +1,14 @@
 package main.java.JavaProgrammingElements.level2;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 18, 2026
+ * Program: CelsiusToFahrenheit
+ *
+ * Explanation:
+ * This program reads a temperature in Celsius using Scanner, converts it to
+ * Fahrenheit using floating-point division (9.0 / 5.0), prints both values,
+ * and closes the Scanner stream.
+ */
 import java.util.Scanner;
 
 public class CelsiusToFahrenheit {

@@ -1,5 +1,14 @@
 package main.java.JavaProgrammingElements.level2;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 18, 2026
+ * Program: PoundsToKilograms
+ *
+ * Explanation:
+ * This program reads a weight in pounds using Scanner, converts it to
+ * kilograms using the 2.2 multiplier, prints both measurements, and closes
+ * the Scanner stream.
+ */
 import java.util.Scanner;
 
 public class PoundsToKilograms {

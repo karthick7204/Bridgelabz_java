@@ -1,5 +1,14 @@
 package main.java.JavaProgrammingElements.level2;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 18, 2026
+ * Program: IntOperation
+ *
+ * Explanation:
+ * This program reads three integer operands using Scanner, evaluates four
+ * arithmetic expressions demonstrating integer operator precedence and
+ * associativity, prints the results, and closes the Scanner stream.
+ */
 import java.util.Scanner;
 
 public class IntOperation {

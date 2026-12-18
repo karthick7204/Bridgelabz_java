@@ -1,5 +1,15 @@
 package main.java.JavaProgrammingElements.level2;
+/*
+ * Author: Karthick Raja
+ * Date: December 18, 2026
+ * Program: TravelDetails
+ *
+ * Explanation:
+ * This program reads traveler and route city names plus segment distances and
+ * travel time using Scanner, computes total distance across both legs, prints
+ * the trip summary, and closes the Scanner stream.
 
+ */
 import java.util.Scanner;
 
 public class TravelDetails {

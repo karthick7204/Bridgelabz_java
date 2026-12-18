@@ -1,5 +1,14 @@
 package main.java.JavaProgrammingElements.level2;
-
+/*
+ * Author: Karthick Raja
+ * Date: December 18, 2026
+ * Program: SimpleInterest
+ *
+ * Explanation:
+ * This program reads principal, annual interest rate, and time using Scanner,
+ * computes simple interest using (P * R * T) / 100.0, displays the result with
+ * the inputs, and closes the Scanner stream.
+ */
 import java.util.Scanner;
 
 public class SimpleInterest {
