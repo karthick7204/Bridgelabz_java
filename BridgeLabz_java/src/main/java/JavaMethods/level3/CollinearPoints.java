@@ -1,4 +1,60 @@
-package main.java.JavaMethods.level3;
+package main.java.JavaMethods.Level3;
+/*
+ * Author: Karthick Raja
+ * Date: December 20, 2026
+ * Program: CollinearPoints
+ *
+ * Explanation:
+ * Checks whether three 2D points are collinear using both slope comparison
+ * and triangle-area determinant formulas[cite: 9].
+ */
+import java.util.Scanner;
 
 public class CollinearPoints {
+    // Check collinearity using slopes AB, BC, and AC
+    public static boolean areCollinearBySlope(double x1, double y1, double x2, double y2, double x3, double y3) {
+        double dxAB = x2 - x1;
+        double dxBC = x3 - x2;
+        double dxAC = x3 - x1;
+
+        // Handle vertical lines without division-by-zero errors
+        if (dxAB == 0 || dxBC == 0 || dxAC == 0) {
+            return dxAB == 0 && dxBC == 0 && dxAC == 0;
+        }
+
+        double slopeAB = (y2 - y1) / dxAB;
+        double slopeBC = (y3 - y2) / dxBC;
+        double slopeAC = (y3 - y1) / dxAC;
+
+        return Math.abs(slopeAB - slopeBC) < 1e-9 && Math.abs(slopeAB - slopeAC) < 1e-9;
+    }
+
+    // Check collinearity using triangle area formula (area == 0)
+    public static boolean areCollinearByArea(double x1, double y1, double x2, double y2, double x3, double y3) {
+        double area = 0.5 * (x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2));
+        return Math.abs(area) < 1e-9;
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // Read 3 points
+        System.out.print("Enter x1, y1: ");
+        double x1 = input.nextDouble();
+        double y1 = input.nextDouble();
+
+        System.out.print("Enter x2, y2: ");
+        double x2 = input.nextDouble();
+        double y2 = input.nextDouble();
+
+        System.out.print("Enter x3, y3: ");
+        double x3 = input.nextDouble();
+        double y3 = input.nextDouble();
+
+        // Display both checks
+        System.out.println("Collinear (slope): " + areCollinearBySlope(x1, y1, x2, y2, x3, y3));
+        System.out.println("Collinear (area):  " + areCollinearByArea(x1, y1, x2, y2, x3, y3));
+
+        input.close();
+    }
 }
