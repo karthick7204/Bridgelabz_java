@@ -19,7 +19,6 @@ class CartItem{
     void removeItem(int quantity,int price){
         this.cart -= quantity;
         this.totalCost -= price * quantity;
-
     }
     void DisplayTotalCost(){
         System.out.println("total items in the cart: "+cart);
