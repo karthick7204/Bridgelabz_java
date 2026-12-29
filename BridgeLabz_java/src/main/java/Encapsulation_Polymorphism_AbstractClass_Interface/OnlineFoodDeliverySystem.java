@@ -12,17 +12,18 @@ package main.java.EncapsulationPolymorphismAbstractInterfaces;
 import java.util.ArrayList;
 import java.util.List;
 
-// Contract for promotional discounts on food orders
+// Interface contract for order-level discounts
 interface Discountable {
-    double applyDiscount(double subtotal);
-    String getDiscountDetails();
+    double applyDiscount(double subtotal); // Computes discount amount
+    String getDiscountDetails();           // Describes active promo
 }
 
 abstract class FoodItem implements Discountable {
-    private final String itemName;
-    private final double price;
-    private final int quantity;
+    private final String itemName; // Dish name
+    private final double price;    // Unit price
+    private final int quantity;    // Ordered quantity
 
+    // Validates non-negative price and positive quantity
     FoodItem(String itemName, double price, int quantity) {
         if (price < 0 || quantity <= 0) {
             throw new IllegalArgumentException("Price must be >= 0 and quantity > 0.");
@@ -48,6 +49,7 @@ abstract class FoodItem implements Discountable {
         System.out.println(itemName + " x" + quantity + " @ " + price);
     }
 
+    // Subclass-specific subtotal calculation
     public abstract double calculateTotalPrice();
 }
 
@@ -63,7 +65,7 @@ class VegItem extends FoodItem {
 
     @Override
     public double applyDiscount(double subtotal) {
-        return subtotal * 0.10;
+        return subtotal * 0.10; // 10% veg discount
     }
 
     @Override
@@ -73,7 +75,7 @@ class VegItem extends FoodItem {
 }
 
 class NonVegItem extends FoodItem {
-    private static final double SURCHARGE_PER_UNIT = 25.0;
+    private static final double SURCHARGE_PER_UNIT = 25.0; // Extra prep/packaging charge
 
     NonVegItem(String name, double price, int qty) {
         super(name, price, qty);
@@ -86,7 +88,7 @@ class NonVegItem extends FoodItem {
 
     @Override
     public double applyDiscount(double subtotal) {
-        return subtotal * 0.05;
+        return subtotal * 0.05; // 5% promo discount
     }
 
     @Override

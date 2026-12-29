@@ -12,17 +12,17 @@ package main.java.EncapsulationPolymorphismAbstractInterfaces;
 import java.util.ArrayList;
 import java.util.List;
 
-// Contract for reserving and checking availability of catalog items
+// Interface contract for reserving items and checking availability
 interface Reservable {
-    boolean reserveItem(String borrowerName);
-    boolean checkAvailability();
+    boolean reserveItem(String borrowerName); // Reserves item if available
+    boolean checkAvailability();              // Returns true when unborrowed
 }
 
 abstract class LibraryItem implements Reservable {
-    private final String itemId;
-    private String title;
-    private String author;
-    private String borrowerName; // Encapsulated borrower identity
+    private final String itemId; // Immutable catalog ID
+    private String title;        // Item title
+    private String author;       // Author/creator name
+    private String borrowerName; // Encapsulated borrower identity (null when free)
 
     LibraryItem(String itemId, String title, String author) {
         this.itemId = itemId;
@@ -42,11 +42,13 @@ abstract class LibraryItem implements Reservable {
         return author;
     }
 
+    // Item is available if no active borrower is recorded
     @Override
     public boolean checkAvailability() {
         return borrowerName == null;
     }
 
+    // Guards against double-booking and blank borrower names
     @Override
     public boolean reserveItem(String borrowerName) {
         if (!checkAvailability() || borrowerName == null || borrowerName.isBlank()) {
@@ -56,12 +58,14 @@ abstract class LibraryItem implements Reservable {
         return true;
     }
 
+    // Concrete summary method using polymorphic getLoanDuration()
     public void getItemDetails() {
         System.out.println("[" + itemId + "] " + title + " by " + author
                 + " | Available: " + checkAvailability()
                 + " | Loan Days: " + getLoanDuration());
     }
 
+    // Subclass-specific borrowing period in days
     public abstract int getLoanDuration();
 }
 
@@ -72,7 +76,7 @@ class Book extends LibraryItem {
 
     @Override
     public int getLoanDuration() {
-        return 21;
+        return 21; // 3 weeks for books
     }
 }
 
@@ -83,7 +87,7 @@ class Magazine extends LibraryItem {
 
     @Override
     public int getLoanDuration() {
-        return 7;
+        return 7; // 1 week for magazines
     }
 }
 
@@ -94,7 +98,7 @@ class DVD extends LibraryItem {
 
     @Override
     public int getLoanDuration() {
-        return 3;
+        return 3; // 3 days for DVDs
     }
 }
 
@@ -105,8 +109,9 @@ public class LibraryManagementSystem {
         catalog.add(new Magazine("M-1", "IEEE Spectrum", "Editorial Board"));
         catalog.add(new DVD("D-1", "System Design Lecture", "Staff"));
 
-        catalog.get(0).reserveItem("Karthick Raja");
+        catalog.get(0).reserveItem("Karthick Raja"); // Reserve the book
 
+        // Print all catalog entries polymorphically
         for (LibraryItem item : catalog) {
             item.getItemDetails();
         }

@@ -12,31 +12,35 @@ package main.java.EncapsulationPolymorphismAbstractInterfaces;
 import java.util.ArrayList;
 import java.util.List;
 
-// Contract for taxable product categories
+// Interface for categories that require tax calculation
 interface Taxable {
-    double calculateTax();
-    String getTaxDetails();
+    double calculateTax();    // Computes tax amount for the item
+    String getTaxDetails();   // Describes the applicable tax rule
 }
 
 abstract class Product {
-    private final int productId;
-    private String name;
-    private double price;
+    private final int productId; // Immutable product identifier
+    private String name;         // Product display name
+    private double price;        // Base price before tax/discount
 
+    // Constructor validates name and price through setters
     Product(int productId, String name, double price) {
         this.productId = productId;
         setName(name);
         setPrice(price);
     }
 
+    // Getter for productId
     public int getProductId() {
         return productId;
     }
 
+    // Getter for name
     public String getName() {
         return name;
     }
 
+    // Setter validating non-blank product name
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Product name cannot be blank.");
@@ -44,10 +48,12 @@ abstract class Product {
         this.name = name.trim();
     }
 
+    // Getter for price
     public double getPrice() {
         return price;
     }
 
+    // Setter rejecting negative prices
     public void setPrice(double price) {
         if (price < 0) {
             throw new IllegalArgumentException("Price cannot be negative.");
@@ -55,6 +61,7 @@ abstract class Product {
         this.price = price;
     }
 
+    // Abstract discount policy defined by each product category
     public abstract double calculateDiscount();
 }
 
@@ -63,11 +70,13 @@ class Electronics extends Product implements Taxable {
         super(productId, name, price);
     }
 
+    // 10% discount on electronics
     @Override
     public double calculateDiscount() {
         return getPrice() * 0.10;
     }
 
+    // 18% GST on electronics
     @Override
     public double calculateTax() {
         return getPrice() * 0.18;
@@ -84,11 +93,13 @@ class Clothing extends Product implements Taxable {
         super(productId, name, price);
     }
 
+    // 15% discount on clothing
     @Override
     public double calculateDiscount() {
         return getPrice() * 0.15;
     }
 
+    // 5% GST on clothing
     @Override
     public double calculateTax() {
         return getPrice() * 0.05;
@@ -105,6 +116,7 @@ class Groceries extends Product {
         super(productId, name, price);
     }
 
+    // 5% discount on groceries; intentionally not Taxable
     @Override
     public double calculateDiscount() {
         return getPrice() * 0.05;
@@ -112,14 +124,14 @@ class Groceries extends Product {
 }
 
 public class ECommercePlatform {
-    // Computes price + tax - discount polymorphically
+    // Computes final price (price + tax - discount) polymorphically
     public static void printFinalPrices(List<Product> cart) {
         for (Product item : cart) {
-            double discount = item.calculateDiscount();
+            double discount = item.calculateDiscount(); // Polymorphic discount call
             double tax = 0.0;
             String taxInfo = "Tax-exempt";
 
-            // Only taxable products implement Taxable
+            // Guard check: only taxable products implement Taxable
             if (item instanceof Taxable) {
                 Taxable taxable = (Taxable) item;
                 tax = taxable.calculateTax();
@@ -136,6 +148,7 @@ public class ECommercePlatform {
     }
 
     public static void main(String[] args) {
+        // Cart mixing taxable and tax-exempt Product subclasses
         List<Product> cart = new ArrayList<>();
         cart.add(new Electronics(1, "Laptop", 80000.0));
         cart.add(new Clothing(2, "Jacket", 3000.0));

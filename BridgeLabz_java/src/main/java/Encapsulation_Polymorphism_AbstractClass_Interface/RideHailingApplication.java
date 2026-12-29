@@ -12,17 +12,17 @@ package main.java.EncapsulationPolymorphismAbstractInterfaces;
 import java.util.ArrayList;
 import java.util.List;
 
-// Contract for live location tracking
+// Interface contract for live GPS location updates
 interface GPS {
-    String getCurrentLocation();
-    void updateLocation(String newLocation);
+    String getCurrentLocation();         // Returns current coordinates/area
+    void updateLocation(String newLocation); // Updates current location
 }
 
 abstract class RideVehicle implements GPS {
-    private final String vehicleId;
-    private String driverName;
-    private double ratePerKm;
-    private String currentLocation;
+    private final String vehicleId; // Immutable vehicle ID
+    private String driverName;      // Assigned driver name
+    private double ratePerKm;       // Per-kilometer tariff
+    private String currentLocation; // Encapsulated live location
 
     RideVehicle(String vehicleId, String driverName, double ratePerKm, String initialLocation) {
         this.vehicleId = vehicleId;
@@ -43,6 +43,7 @@ abstract class RideVehicle implements GPS {
         return ratePerKm;
     }
 
+    // Rejects non-positive rates
     public void setRatePerKm(double ratePerKm) {
         if (ratePerKm <= 0) {
             throw new IllegalArgumentException("Rate per km must be positive.");
@@ -55,6 +56,7 @@ abstract class RideVehicle implements GPS {
         return currentLocation;
     }
 
+    // Validates and trims new location
     @Override
     public void updateLocation(String newLocation) {
         if (newLocation == null || newLocation.isBlank()) {
@@ -70,6 +72,7 @@ abstract class RideVehicle implements GPS {
                 + " | Location: " + currentLocation);
     }
 
+    // Subclass-specific fare formula
     public abstract double calculateFare(double distance);
 }
 
@@ -80,7 +83,7 @@ class RideCar extends RideVehicle {
 
     @Override
     public double calculateFare(double distance) {
-        return 50.0 + (getRatePerKm() * distance);
+        return 50.0 + (getRatePerKm() * distance); // Base fare + distance
     }
 }
 
@@ -91,7 +94,7 @@ class RideBike extends RideVehicle {
 
     @Override
     public double calculateFare(double distance) {
-        return 15.0 + (getRatePerKm() * distance);
+        return 15.0 + (getRatePerKm() * distance); // Lower base fare for bikes
     }
 }
 
@@ -102,7 +105,7 @@ class RideAuto extends RideVehicle {
 
     @Override
     public double calculateFare(double distance) {
-        return 30.0 + (getRatePerKm() * distance);
+        return 30.0 + (getRatePerKm() * distance); // Auto base fare + distance
     }
 }
 
@@ -121,7 +124,7 @@ public class RideHailingApplication {
         rides.add(new RideBike("BIKE-2", "Murugan", 6.0, "Guduvancheri"));
         rides.add(new RideAuto("AUTO-3", "Kumar", 10.0, "Maraimalai Nagar"));
 
-        rides.get(0).updateLocation("SRM Main Gate");
+        rides.get(0).updateLocation("SRM Main Gate"); // Update live pickup location
         dispatchAndQuote(rides, 12.5);
     }
 }

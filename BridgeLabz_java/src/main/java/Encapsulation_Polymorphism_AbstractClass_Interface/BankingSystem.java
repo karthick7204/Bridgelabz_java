@@ -12,17 +12,18 @@ package main.java.EncapsulationPolymorphismAbstractInterfaces;
 import java.util.ArrayList;
 import java.util.List;
 
-// Contract for loan eligibility and applications
+// Interface contract for loan eligibility and applications
 interface Loanable {
-    void applyForLoan(double amount);
-    double calculateLoanEligibility();
+    void applyForLoan(double amount);   // Submits a loan request
+    double calculateLoanEligibility();  // Computes max eligible loan amount
 }
 
 abstract class BankAccount implements Loanable {
-    private final String accountNumber;
-    private String holderName;
-    private double balance;
+    private final String accountNumber; // Immutable account number
+    private String holderName;          // Account holder name
+    private double balance;             // Encapsulated current balance
 
+    // Constructor clamps initial balance to non-negative
     BankAccount(String accountNumber, String holderName, double balance) {
         this.accountNumber = accountNumber;
         this.holderName = holderName;
@@ -58,11 +59,12 @@ abstract class BankAccount implements Loanable {
         return true;
     }
 
+    // Subclass-specific interest computation
     public abstract double calculateInterest();
 }
 
 class SavingsAccount extends BankAccount {
-    private static final double ANNUAL_RATE = 0.04;
+    private static final double ANNUAL_RATE = 0.04; // 4% annual interest rate
 
     SavingsAccount(String accNo, String holder, double balance) {
         super(accNo, holder, balance);
@@ -75,7 +77,7 @@ class SavingsAccount extends BankAccount {
 
     @Override
     public double calculateLoanEligibility() {
-        return getBalance() * 5.0;
+        return getBalance() * 5.0; // 5x balance eligibility
     }
 
     @Override
@@ -86,7 +88,7 @@ class SavingsAccount extends BankAccount {
 }
 
 class CurrentAccount extends BankAccount {
-    private static final double ANNUAL_RATE = 0.01;
+    private static final double ANNUAL_RATE = 0.01; // 1% annual interest rate
 
     CurrentAccount(String accNo, String holder, double balance) {
         super(accNo, holder, balance);
@@ -99,7 +101,7 @@ class CurrentAccount extends BankAccount {
 
     @Override
     public double calculateLoanEligibility() {
-        return getBalance() * 8.0;
+        return getBalance() * 8.0; // 8x balance eligibility
     }
 
     @Override
@@ -111,10 +113,12 @@ class CurrentAccount extends BankAccount {
 
 public class BankingSystem {
     public static void main(String[] args) {
+        // Polymorphic account collection
         List<BankAccount> accounts = new ArrayList<>();
         accounts.add(new SavingsAccount("SB-101", "Karthick Raja", 50000.0));
         accounts.add(new CurrentAccount("CA-201", "PatchPilot Labs", 200000.0));
 
+        // Perform transactions and polymorphic interest/loan checks
         for (BankAccount acc : accounts) {
             acc.deposit(5000.0);
             acc.withdraw(2000.0);

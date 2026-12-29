@@ -12,17 +12,17 @@ package main.java.EncapsulationPolymorphismAbstractInterfaces;
 import java.util.ArrayList;
 import java.util.List;
 
-// Contract for maintaining private clinical notes
+// Interface contract for recording and reading clinical notes
 interface MedicalRecord {
-    void addRecord(String entry);
-    List<String> viewRecords();
+    void addRecord(String entry);  // Appends a clinical note
+    List<String> viewRecords();    // Returns a safe copy of clinical notes
 }
 
 abstract class Patient implements MedicalRecord {
-    private final String patientId;
-    private String name;
-    private int age;
-    private final List<String> records = new ArrayList<>(); // Encapsulated clinical history
+    private final String patientId;                  // Immutable patient ID
+    private String name;                             // Patient name
+    private int age;                                 // Validated patient age
+    private final List<String> records = new ArrayList<>(); // Private medical history
 
     Patient(String patientId, String name, int age) {
         this.patientId = patientId;
@@ -42,6 +42,7 @@ abstract class Patient implements MedicalRecord {
         return age;
     }
 
+    // Rejects negative ages
     public void setAge(int age) {
         if (age < 0) {
             throw new IllegalArgumentException("Age cannot be negative.");
@@ -49,6 +50,7 @@ abstract class Patient implements MedicalRecord {
         this.age = age;
     }
 
+    // Ignores null/blank entries before storing
     @Override
     public void addRecord(String entry) {
         if (entry != null && !entry.isBlank()) {
@@ -56,23 +58,26 @@ abstract class Patient implements MedicalRecord {
         }
     }
 
+    // Defensive copy prevents external callers from mutating internal records
     @Override
     public List<String> viewRecords() {
-        return new ArrayList<>(records); // Defensive copy
+        return new ArrayList<>(records);
     }
 
+    // Concrete summary method using polymorphic calculateBill()
     public void getPatientDetails() {
         System.out.println("Patient [" + patientId + "] " + name + " (Age: " + age + ")"
                 + " | Bill: " + calculateBill()
                 + " | Records: " + viewRecords());
     }
 
+    // Subclass-specific billing calculation
     public abstract double calculateBill();
 }
 
 class InPatient extends Patient {
-    private final int daysAdmitted;
-    private final double dailyRate;
+    private final int daysAdmitted;  // Number of inpatient days
+    private final double dailyRate;  // Room/ward charge per day
 
     InPatient(String id, String name, int age, int daysAdmitted, double dailyRate) {
         super(id, name, age);
@@ -87,7 +92,7 @@ class InPatient extends Patient {
 }
 
 class OutPatient extends Patient {
-    private final double consultationFee;
+    private final double consultationFee; // Flat OPD consultation fee
 
     OutPatient(String id, String name, int age, double consultationFee) {
         super(id, name, age);
@@ -113,6 +118,7 @@ public class HospitalPatientManagement {
         patients.add(p1);
         patients.add(p2);
 
+        // Polymorphic billing and record display
         for (Patient p : patients) {
             p.getPatientDetails();
         }
